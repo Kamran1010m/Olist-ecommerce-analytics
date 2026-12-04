@@ -88,7 +88,8 @@ olist-ecommerce-analytics/
 ├── sql/
 │   ├── 01_schema.sql      # table definitions (9 tables)
 │   ├── 02_revenue.sql     # revenue, orders, AOV, monthly trend
-│   └── 03_categories.sql  # top categories, seller revenue concentration
+│   ├── 03_categories.sql  # top categories, seller revenue concentration
+│   └── 04_delivery.sql    # delivery performance vs. review score
 │
 ├── notebooks/             # Python cleaning, EDA, RFM (in progress)
 ├── dashboard/             # Power BI .pbix (in progress)
@@ -112,6 +113,10 @@ All monetary values are in Brazilian reais (R$). Revenue = sum of product prices
 6. **Top categories:** the 5 largest categories (health & beauty, watches & gifts, bed/bath/table, sports & leisure, computer accessories) generate **≈40%** of revenue; the top 10 generate **≈62%**.
 7. **Volume vs. value:** *bed_bath_table* has the most orders (9,272) but ranks 3rd in revenue, while *watches_gifts* ranks 2nd with far fewer orders (5,495), because its revenue per order is much higher (≈R$212 vs. ≈R$110).
 8. **Strong seller concentration (Pareto):** the top 10% of sellers (297 of 2,970 sellers with delivered sales) generate **67%** of revenue, and the top 20% generate **82%**. The bottom half of sellers together account for only **≈3%**.
+
+9. **Delivery performance:** average delivery time is **12.6 days** and **93%** of orders arrive on or before the estimated date; late orders arrive **10.6 days** late on average.
+10. **Late delivery destroys satisfaction:** the average review score falls from **4.29** for on-time orders to **3.29** when an order is only 1–3 days late, and to **≈1.7** when it is more than a week late. The share of 1–2 star reviews rises from **9%** (on time) to **32%** (1–3 days late) and **≈80%** (8+ days late).
+11. **Small group, big impact:** late orders are only **≈7%** of orders but account for roughly **one third** of all 1–2 star reviews, so improving delivery-date accuracy is one of the clearest levers for customer satisfaction.
 
 ### Data limitations
 
