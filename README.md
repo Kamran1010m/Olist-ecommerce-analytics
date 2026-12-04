@@ -118,10 +118,23 @@ All monetary values are in Brazilian reais (R$). Revenue = sum of product prices
 10. **Late delivery destroys satisfaction:** the average review score falls from **4.29** for on-time orders to **3.29** when an order is only 1–3 days late, and to **≈1.7** when it is more than a week late. The share of 1–2 star reviews rises from **9%** (on time) to **32%** (1–3 days late) and **≈80%** (8+ days late).
 11. **Small group, big impact:** late orders are only **≈7%** of orders but account for roughly **one third** of all 1–2 star reviews, so improving delivery-date accuracy is one of the clearest levers for customer satisfaction.
 
+### Charts
+
+Produced in [`notebooks/01_cleaning_eda.ipynb`](notebooks/01_cleaning_eda.ipynb).
+
+![Monthly revenue and delivered orders](images/01_monthly_revenue.png)
+
+![Top 10 product categories by revenue](images/02_top_categories.png)
+
+![Average review score by delivery delay](images/03_delay_vs_score.png)
+
+![Delivery time by customer state](images/04_delivery_by_state.png)
+
 ### Data limitations
 
 - 2016 contains only three months with very few orders (1, 265 and 1), and November 2016 has no delivered orders, so month-over-month percentages in that period are not meaningful.
 - Orders from September–October 2018 exist in the data but none are marked as delivered, so they are excluded from revenue figures.
+- 8 orders are marked as delivered but have no delivery date. They are excluded from delivery-time metrics and from the Python analysis table (96,470 orders instead of 96,478).
 
 ## Expected Deliverables
 
