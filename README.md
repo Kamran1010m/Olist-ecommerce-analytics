@@ -87,7 +87,8 @@ olist-ecommerce-analytics/
 │
 ├── sql/
 │   ├── 01_schema.sql      # table definitions (9 tables)
-│   └── 02_revenue.sql     # revenue, orders, AOV, monthly trend
+│   ├── 02_revenue.sql     # revenue, orders, AOV, monthly trend
+│   └── 03_categories.sql  # top categories, seller revenue concentration
 │
 ├── notebooks/             # Python cleaning, EDA, RFM (in progress)
 ├── dashboard/             # Power BI .pbix (in progress)
@@ -107,6 +108,10 @@ All monetary values are in Brazilian reais (R$). Revenue = sum of product prices
 3. **Peak month:** November 2017 (Black Friday) reached **7,289 orders and R$988K** in revenue, +52% vs. October, followed by a 26.5% drop in December.
 4. **Plateau in 2018:** monthly revenue stayed between roughly R$0.83M and R$0.98M, with most month-over-month changes within ±15%.
 5. **Growth driven by volume, not basket size:** AOV stayed stable at about R$124–152 per month, so revenue growth came from more orders rather than higher spend per order.
+
+6. **Top categories:** the 5 largest categories (health & beauty, watches & gifts, bed/bath/table, sports & leisure, computer accessories) generate **≈40%** of revenue; the top 10 generate **≈62%**.
+7. **Volume vs. value:** *bed_bath_table* has the most orders (9,272) but ranks 3rd in revenue, while *watches_gifts* ranks 2nd with far fewer orders (5,495), because its revenue per order is much higher (≈R$212 vs. ≈R$110).
+8. **Strong seller concentration (Pareto):** the top 10% of sellers (297 of 2,970 sellers with delivered sales) generate **67%** of revenue, and the top 20% generate **82%**. The bottom half of sellers together account for only **≈3%**.
 
 ### Data limitations
 
