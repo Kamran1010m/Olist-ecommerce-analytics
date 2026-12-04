@@ -1,13 +1,13 @@
 
 # Brazilian E-Commerce Analytics | Olist
 
-An end-to-end data analytics project focused on understanding e-commerce performance, customer behavior, sales trends, logistics efficiency, and business profitability using the Brazilian Olist dataset.
+An end-to-end data analytics project focused on understanding e-commerce performance, customer behavior, sales trends, and logistics efficiency using the Brazilian Olist dataset.
 
 ## Project Overview
 
 This project analyzes real-world e-commerce data from Olist, a Brazilian online marketplace, to identify business trends, operational inefficiencies, and opportunities for revenue growth.
 
-The objective is to transform raw transactional data into actionable business insights through data analysis, statistical techniques, SQL queries, and interactive dashboards.
+The objective is to transform raw transactional data into actionable business insights through SQL analysis, Python and interactive Power BI dashboards.
 
 ## Business Objectives
 
@@ -53,7 +53,7 @@ The dataset contains multiple interconnected tables covering:
 | Python | Data cleaning, EDA and analysis |
 | Pandas & NumPy | Data manipulation |
 | Matplotlib & Seaborn | Data visualization |
-| SQL (Oracle) | Data querying and analysis |
+| SQL (PostgreSQL, DBeaver) | Data modelling, querying and analysis |
 | Power BI | Interactive business dashboards |
 | Excel | Supporting analysis and validation |
 
@@ -85,25 +85,33 @@ The dataset contains multiple interconnected tables covering:
 ```text
 olist-ecommerce-analytics/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   └── 03_exploratory_analysis.ipynb
-│
 ├── sql/
-│   └── business_analysis.sql
+│   ├── 01_schema.sql      # table definitions (9 tables)
+│   └── 02_revenue.sql     # revenue, orders, AOV, monthly trend
 │
-├── dashboards/
-│   └── power_bi_dashboard/
-│
-├── reports/
+├── notebooks/             # Python cleaning, EDA, RFM (in progress)
+├── dashboard/             # Power BI .pbix (in progress)
+├── images/                # dashboard screenshots
 │
 └── README.md
 ```
+
+Raw CSV files are not stored in this repository. Download them from Kaggle: "Brazilian E-Commerce Public Dataset by Olist".
+
+## Key Findings (so far)
+
+All monetary values are in Brazilian reais (R$). Revenue = sum of product prices (freight excluded), delivered orders only.
+
+1. **Overall:** 96,478 orders were delivered (≈97% of all 99,441 orders), generating **R$13.2M** in product revenue with an average order value (AOV) of **R$137**.
+2. **Strong growth:** revenue for January–August 2018 was **R$7.22M**, about **2.4×** the same period of 2017 (R$2.99M, +141%).
+3. **Peak month:** November 2017 (Black Friday) reached **7,289 orders and R$988K** in revenue, +52% vs. October, followed by a 26.5% drop in December.
+4. **Plateau in 2018:** monthly revenue stayed between roughly R$0.83M and R$0.98M, with most month-over-month changes within ±15%.
+5. **Growth driven by volume, not basket size:** AOV stayed stable at about R$124–152 per month, so revenue growth came from more orders rather than higher spend per order.
+
+### Data limitations
+
+- 2016 contains only three months with very few orders (1, 265 and 1), and November 2016 has no delivered orders, so month-over-month percentages in that period are not meaningful.
+- Orders from September–October 2018 exist in the data but none are marked as delivered, so they are excluded from revenue figures.
 
 ## Expected Deliverables
 
